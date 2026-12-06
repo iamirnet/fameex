@@ -1,0 +1,31 @@
+{
+    "name": "iamirnet/fameex",
+    "description": "A PHP wrapper for the FameEX spot and futures OpenAPI and market websockets",
+    "keywords": ["fameex", "exchange", "api", "rest", "websocket", "spot", "futures"],
+    "homepage": "https://php.iamir.net/packages/fameex",
+    "license": "MIT",
+    "authors": [
+        {
+            "name" : "iamirnet",
+            "email" : "me@iamir.net",
+            "homepage": "https://iamir.net",
+            "role": "Developer"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "iAmirNet\\FameEX\\": "src/"
+        },
+        "files": [
+            "src/helpers.php"
+        ]
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "require": {
+        "php": "^7.4|^8.0",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "iamirnet/curl": "^2.1"
+    }
+}
