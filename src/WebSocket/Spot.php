@@ -10,6 +10,9 @@
 
 namespace iAmirNet\FameEX\WebSocket;
 
+use iAmirNet\Exchange\WebSocket\OrderBook;
+use iAmirNet\Exchange\WebSocket\Stream;
+
 use iAmirNet\FameEX\Enums;
 
 class Spot extends Stream

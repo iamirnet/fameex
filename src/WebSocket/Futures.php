@@ -11,6 +11,8 @@
 
 namespace iAmirNet\FameEX\WebSocket;
 
+use iAmirNet\Exchange\WebSocket\Stream;
+
 class Futures extends Stream
 {
     const URL = 'wss://futuresws.fameex.com/kline-api/ws';

@@ -11,6 +11,8 @@ namespace iAmirNet\FameEX;
 
 class Futures extends Client
 {
+    const SECTION = 'futures';
+
     const HOST = 'futuresopenapi.fameex.com';
     const HOST_BACKUP = 'futuresopenapi.fameex.net';
 

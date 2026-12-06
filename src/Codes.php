@@ -10,7 +10,9 @@
 
 namespace iAmirNet\FameEX;
 
-class Codes
+use iAmirNet\Exchange\Contracts\Codes as Contract;
+
+class Codes implements Contract
 {
     /**
      * @var array code => [tag, message, cause]

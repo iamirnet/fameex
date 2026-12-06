@@ -9,8 +9,13 @@
 
 namespace iAmirNet\FameEX;
 
-class Spot extends Client
+use iAmirNet\Exchange\Contracts\Market;
+use iAmirNet\Exchange\Contracts\Trader;
+
+class Spot extends Client implements Market, Trader
 {
+    const SECTION = 'spot';
+
     const HOST = 'openapi.fameex.com';
     const HOST_BACKUP = 'openapi.fameex.net';
 
@@ -74,7 +79,7 @@ class Spot extends Client
      *
      * @return array The normalized response.
      */
-    public function ticker(): array
+    public function ticker($symbol = null): array
     {
         return $this->get(static::PATH_TICKER);
     }
@@ -271,7 +276,7 @@ class Spot extends Client
      * @param int $limit Maximum 1000.
      * @return array The normalized response.
      */
-    public function open_orders(string $symbol, int $limit = 100): array
+    public function open_orders(string $symbol, $limit = 100): array
     {
         return $this->get(static::PATH_OPEN_ORDERS, [
             'symbol' => strtolower($symbol),
@@ -304,7 +309,7 @@ class Spot extends Client
      * @param string|array $symbols One uppercase asset name, or several.
      * @return array The normalized response.
      */
-    public function balance($symbols): array
+    public function balance($symbols = null): array
     {
         $list = is_array($symbols) ? $symbols : preg_split('/\s*,\s*/', trim((string)$symbols));
         $list = array_values(array_filter(array_map(function ($asset) { return strtoupper(trim((string)$asset)); }, $list), 'strlen'));

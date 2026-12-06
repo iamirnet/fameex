@@ -1,13 +1,21 @@
 {
     "name": "iamirnet/fameex",
-    "description": "A PHP wrapper for the FameEX spot and futures OpenAPI and market websockets",
-    "keywords": ["fameex", "exchange", "api", "rest", "websocket", "spot", "futures"],
+    "description": "A PHP connector for the FameEX spot and futures OpenAPI and market websockets",
+    "keywords": [
+        "fameex",
+        "exchange",
+        "api",
+        "rest",
+        "websocket",
+        "spot",
+        "futures"
+    ],
     "homepage": "https://php.iamir.net/packages/fameex",
     "license": "MIT",
     "authors": [
         {
-            "name" : "iamirnet",
-            "email" : "me@iamir.net",
+            "name": "iamirnet",
+            "email": "me@iamir.net",
             "homepage": "https://iamir.net",
             "role": "Developer"
         }
@@ -26,6 +34,23 @@
         "php": "^7.4|^8.0",
         "ext-curl": "*",
         "ext-json": "*",
-        "iamirnet/curl": "^2.1"
-    }
+        "iamirnet/curl": "*",
+        "iamirnet/exchange-connector": "*"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../exchange-connector",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../curl",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
 }

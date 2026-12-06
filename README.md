@@ -1,9 +1,13 @@
 # iAmirNet/FameEX
 
-A PHP wrapper for the FameEX OpenAPI: spot REST, contract (futures) REST and
-both market websockets. HTTP goes through [iamirnet/curl](https://github.com/iamirnet/curl)
-(`^2.1`), so proxies, timeouts, raw bodies and header collection behave the
-same as in every other package of this family.
+A PHP connector for the FameEX OpenAPI: spot REST, contract (futures) REST
+and both market websockets. It is built on
+[iamirnet/exchange-connector](https://github.com/iamirnet/exchange-connector),
+which owns the response shape, the proxy setting, the websocket client and
+the local order book; HTTP goes through
+[iamirnet/curl](https://github.com/iamirnet/curl) (`^2.1`). This package adds
+what is FameEX's own: the hosts, the `X-CH-SIGN` signature, the endpoints,
+the channels and the return-code table.
 
 ```
 composer require iamirnet/fameex
@@ -89,11 +93,14 @@ only read.
 
 ## The response
 
-Every call returns one shape:
+Every call returns the shared shape, the same one the other connectors in
+this family answer with:
 
 ```php
 [
   'status'  => true,          // false on a transport failure or a non-zero return code
+  'exchange' => 'fameex',
+  'section'  => 'spot',       // or 'futures'
   'http'    => 200,
   'code'    => null,          // the FameEX code, when the answer carried one
   'tag'     => null,          // e.g. 'INVALID_SIGNATURE'
@@ -105,6 +112,7 @@ Every call returns one shape:
   'banned'       => false,    // HTTP 418
   'unknown'      => false,    // HTTP 504 or 5XX, or code -1007/-1006
   'auth_failed'  => false,    // key, signature, timestamp or IP refused
+  'limits'  => null,          // FameEX sends no rate limit counters
   'time'    => 0.213,
   'raw'     => [...],         // the whole iCurl result
 ]
@@ -115,7 +123,8 @@ Every call returns one shape:
 `order_query` before resending.
 
 Set `$client->throw = true` to get a `FameEXException` instead of a failed
-response. `Codes::tag()`, `Codes::message()`, `Codes::cause()` and
+response, and `$client->proxy` or `$client->through('socks5://127.0.0.1:1080')`
+to send every request, REST and websocket alike, through a proxy. `Codes::tag()`, `Codes::message()`, `Codes::cause()` and
 `i_fameex_code(-1022)` read the whole documented table.
 
 ## Signing
@@ -218,13 +227,15 @@ $book->resyncs;      // how many gaps have been recovered from
 - Spot batch orders are documented but commented out upstream, so treat
   `batch_orders()` as available only where your account has it enabled.
 
-## Why the websocket does not go through iCurl
+## Where the pieces live
 
-Everything over HTTP in this package goes through `iAmirNet\Curl`. A
-websocket does not: after the handshake it needs to write frames on a
-connection that stays open, which the cURL extension does not expose to PHP.
-`WebSocket\Socket` is a small RFC 6455 client on a stream socket, with
-masking, fragmentation, control frames and a read that times out.
+Everything over HTTP goes through `iAmirNet\Curl`. A websocket does not:
+after the handshake it needs to write frames on a connection that stays
+open, which the cURL extension does not expose to PHP, so the shared package
+carries a small RFC 6455 client on a stream socket. The client, the stream
+loop (heartbeat, reconnect, dispatch) and the order book all live in
+`iamirnet/exchange-connector`; `WebSocket\Spot` and `WebSocket\Futures` here
+only name FameEX's channels and its heartbeat.
 
 ## Self-check
 
