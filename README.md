@@ -226,6 +226,12 @@ $book->resyncs;      // how many gaps have been recovered from
   the `kline` channel of the stream for intraday data.
 - Spot batch orders are documented but commented out upstream, so treat
   `batch_orders()` as available only where your account has it enabled.
+- The OpenAPI has no wallet section: no deposit address, deposit or
+  withdrawal history, withdrawal, network list or transfer between accounts
+  (checked against the docs and the official Python connector, December
+  2026). The API key page mentions a withdrawal permission, but no endpoint
+  uses it. `balance()` is the only account call; deposits and withdrawals
+  are done on the website.
 
 ## Where the pieces live
 
